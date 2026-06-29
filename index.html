@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Summer of Yes List | Aliya Johnson-Roberts</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --purple: #9895D3;
+    --gold: #D09963;
+    --gold-light: #f7ead8;
+    --purple-light: #f2f1fb;
+    --dark: #1a1a1a;
+    --mid: #555;
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #faf9f7;
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  @media print {
+    body { background: white; }
+    .no-print { display: none; }
+    .page { page-break-after: always; box-shadow: none; margin: 0; border-radius: 0; }
+    .page:last-child { page-break-after: auto; }
+  }
+
+  .no-print {
+    text-align: center;
+    padding: 20px;
+    background: var(--purple);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .no-print button {
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 16px;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 32px auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    background: linear-gradient(145deg, #9895D3 0%, #7b78b8 100%);
+    padding: 80px 60px;
+    text-align: center;
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .cover-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 24px;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px;
+    font-style: italic;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .cover-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+  }
+
+  .cover-divider {
+    width: 80px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 40px;
+  }
+
+  .cover-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: rgba(255,255,255,0.9);
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+  }
+
+  .cover-author {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .cover-sun {
+    font-size: 48px;
+    margin-bottom: 24px;
+  }
+
+  /* ── INTRO PAGE ── */
+  .intro {
+    padding: 64px 60px;
+    background: white;
+  }
+
+  .intro-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 20px;
+  }
+
+  .intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--dark);
+    margin-bottom: 32px;
+    line-height: 1.2;
+  }
+
+  .intro-body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.85;
+    color: #444;
+    margin-bottom: 20px;
+  }
+
+  .intro-callout {
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    background: var(--gold-light);
+    border-radius: 0 8px 8px 0;
+    margin: 32px 0;
+  }
+
+  .intro-callout p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  .intro-sign {
+    margin-top: 40px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--purple);
+  }
+
+  /* ── LIST PAGES ── */
+  .list-page {
+    padding: 56px 60px;
+    background: white;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .section-emoji {
+    font-size: 28px;
+    background: var(--purple-light);
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--dark);
+  }
+
+  .subsection {
+    margin-bottom: 32px;
+  }
+
+  .subsection-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .item-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .item-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--purple);
+    font-style: italic;
+    min-width: 30px;
+    text-align: right;
+  }
+
+  .item-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--purple);
+    border-radius: 6px;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  .item-checkbox:hover {
+    background: var(--purple-light);
+  }
+
+  .item-checkbox.checked {
+    background: var(--purple);
+  }
+
+  .item-checkbox.checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .item-line {
+    flex: 1;
+    border-bottom: 1.5px solid #e8e8e8;
+    height: 32px;
+    position: relative;
+  }
+
+  .item-line input {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--dark);
+    background: transparent;
+    padding-bottom: 4px;
+    width: 100%;
+  }
+
+  /* ── BUCKET LIST ── */
+  .bucket-page {
+    padding: 56px 60px;
+    background: white;
+  }
+
+  .bucket-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .bucket-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .bucket-header p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--mid);
+    font-style: italic;
+  }
+
+  .bucket-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .bucket-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--purple-light);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+
+  .bucket-item:hover {
+    border-color: var(--purple);
+  }
+
+  .bucket-item.checked {
+    background: var(--purple);
+  }
+
+  .bucket-item.checked .bucket-text {
+    color: white;
+    text-decoration: line-through;
+    opacity: 0.8;
+  }
+
+  .bucket-item.checked .b-check {
+    background: rgba(255,255,255,0.3);
+    border-color: white;
+    color: white;
+  }
+
+  .b-check {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--purple);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--purple);
+    font-weight: bold;
+  }
+
+  .bucket-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+    line-height: 1.4;
+  }
+
+  /* ── REFLECTION PAGE ── */
+  .reflection-page {
+    padding: 56px 60px;
+    background: white;
+  }
+
+  .reflection-header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .reflection-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .reflection-header p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--mid);
+    font-style: italic;
+  }
+
+  .reflection-q {
+    margin-bottom: 36px;
+  }
+
+  .reflection-q label {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--purple);
+    margin-bottom: 14px;
+  }
+
+  .reflection-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .reflection-line {
+    border-bottom: 1.5px solid #e8e8e8;
+    height: 36px;
+    position: relative;
+  }
+
+  .reflection-line input {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--dark);
+    background: transparent;
+    width: 100%;
+    padding-bottom: 4px;
+  }
+
+  /* ── FOOTER ── */
+  .workbook-footer {
+    background: var(--purple);
+    padding: 32px 60px;
+    text-align: center;
+    color: white;
+  }
+
+  .workbook-footer p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    opacity: 0.8;
+    margin-bottom: 4px;
+  }
+
+  .workbook-footer a {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <span style="font-size:15px;">☀️ The Summer of Yes List Workbook by Aliya Johnson-Roberts</span>
+  <button onclick="window.print()">🖨️ Print or Save as PDF</button>
+</div>
+
+<!-- COVER PAGE -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-sun">☀️</div>
+    <div class="cover-eyebrow">A Workbook by Aliya Johnson-Roberts</div>
+    <div class="cover-title">The Summer<br>of Yes List</div>
+    <div class="cover-sub">25 Experiences I Want to Create This Summer</div>
+    <div class="cover-divider"></div>
+    <div class="cover-quote">"Because the life you're building deserves as much intention as the business you're building."</div>
+    <div class="cover-author">consultingwithajr.com</div>
+  </div>
+</div>
+
+<!-- INTRO PAGE -->
+<div class="page">
+  <div class="intro">
+    <div class="intro-header">Before You Start...</div>
+    <div class="intro-title">This Summer,<br>Say Yes to Your Life.</div>
+    <p class="intro-body">Every quarter I set business goals.</p>
+    <p class="intro-body">But I've learned that if I don't intentionally plan my life, my calendar will gladly fill every empty space with work.</p>
+    <p class="intro-body">This workbook isn't about accomplishing more. It's about experiencing more.</p>
+    <div class="intro-callout">
+      <p>I want to build a successful business, but I also want to build a beautiful life. I want meaningful conversations, spontaneous adventures, quiet mornings, laughter with my family, memories with my mom, intentional time with my husband, and experiences my children will remember long after they've forgotten what I accomplished.</p>
+    </div>
+    <p class="intro-body">This summer, I invite you to do the same.</p>
+    <p class="intro-body">Dream a little bigger about your life. Say yes a little more often. Schedule joy the same way you schedule meetings.</p>
+    <p class="intro-body">My hope is that this workbook reminds you that your family, your joy, your health, and your memories deserve a place on your calendar too.</p>
+    <div class="intro-sign">With love,<br>Aliya Johnson-Roberts</div>
+  </div>
+</div>
+
+<!-- RELATIONSHIPS PAGE -->
+<div class="page">
+  <div class="list-page">
+    <div class="section-header">
+      <div class="section-emoji">❤️</div>
+      <div class="section-title">Relationships</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">With My Family</div>
+      <div class="item-row">
+        <div class="item-number">1</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">2</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Date Nights</div>
+      <div class="item-row">
+        <div class="item-number">3</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">4</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Mother / Father Moments</div>
+      <div class="item-row">
+        <div class="item-number">5</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">6</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Friends</div>
+      <div class="item-row">
+        <div class="item-number">7</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">8</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PERSONAL GROWTH PAGE -->
+<div class="page">
+  <div class="list-page">
+    <div class="section-header">
+      <div class="section-emoji">🌿</div>
+      <div class="section-title">Personal Growth</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Just for Me</div>
+      <div class="item-row">
+        <div class="item-number">9</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">10</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Learning Something New</div>
+      <div class="item-row">
+        <div class="item-number">11</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">12</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Health & Wellness</div>
+      <div class="item-row">
+        <div class="item-number">13</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">14</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADVENTURE PAGE -->
+<div class="page">
+  <div class="list-page">
+    <div class="section-header">
+      <div class="section-emoji">✨</div>
+      <div class="section-title">Adventure</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Places to Explore</div>
+      <div class="item-row">
+        <div class="item-number">15</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">16</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Adventures</div>
+      <div class="item-row">
+        <div class="item-number">17</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">18</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Simple Joys</div>
+      <div class="item-row">
+        <div class="item-number">19</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">20</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PURPOSE PAGE -->
+<div class="page">
+  <div class="list-page">
+    <div class="section-header">
+      <div class="section-emoji">💜</div>
+      <div class="section-title">Purpose</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Giving Back</div>
+      <div class="item-row">
+        <div class="item-number">21</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">22</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Things to Stop Saying "One Day" About</div>
+      <div class="item-row">
+        <div class="item-number">23</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">24</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+      <div class="item-row">
+        <div class="item-number">25</div>
+        <div class="item-checkbox" onclick="this.classList.toggle('checked')"></div>
+        <div class="item-line"><input type="text" placeholder="Write your experience here..."></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BUCKET LIST PAGE -->
+<div class="page">
+  <div class="bucket-page">
+    <div class="bucket-header">
+      <h2>☀️ My Summer Bucket List</h2>
+      <p>10 Tiny Adventures — Not everything has to be big.</p>
+    </div>
+    <div class="bucket-grid">
+      <div class="bucket-item" onclick="this.classList.toggle('checked'); this.querySelector('.b-check').textContent = this.classList.contains('checked') ? '✓' : ''">
+        <div class="b-check"></div>
+        <div class="bucket-text">Visit a new coffee shop</div>
+      </div>
+      <div class="bucket-item" onclick="this.classList.toggle('checked'); this.querySelector('.b-check').textContent = this.classList.contains('checked') ? '✓' : ''">
+        <div class="b-check"></div>
+        <div class="bucket-text">Watch the sunrise</div>
+      </div>
+      <div class="bucket-item" onclick="this.classList.toggle('checked'); this.querySelector('.b-check').textContent = this.classList.contains('checked') ? '✓' : ''">
+        <div class="b-check"></div>
+        <div class="bucket-text">Take the scenic route home</div>
+      </div>
+      <div class="bucket-item" onclick="this.classList.toggle('checked'); this.querySelector('.b-check').textContent = this.classList.contains('checked') ? '✓' : ''">
+        <div class="b-check"></div>
+        <div class="bucket-text">Eat at a restaurant I've never tried</div>
+      </div>
+      <div class="bucket-item" onclick="this.classList.toggle('checked'); this.querySelector('.b-check').textContent = this.classList.contains('checked') ? '✓' : ''">
+        <div class="b-check"></div>
+        <div class="bucket-text">Read outside</div>
+      </div>
+      <div class="bucket-item" onclick="this.classList.toggle('checked'); this.querySelector('.b-check').textContent = this.classList.contains('checked') ? '✓' : ''">
+        <div class="b-check"></div>
+        <div class="bucket-text">Attend a local festival</div>
+      </div>
+      <div class="bucket-item" onclick="this.classList.toggle('checked'); this.querySelector('.b-check').textContent = this.classList.contains('checked') ? '✓' : ''">
+        <div class="b-check"></div>
+        <div class="bucket-text">Try a new recipe</div>
+      </div>
+      <div class="bucket-item" onclick="this.classList.toggle('checked'); this.querySelector('.b-check').textContent = this.classList.contains('checked') ? '✓' : ''">
+        <div class="b-check"></div>
+        <div class="bucket-text">Watch a movie in the park</div>
+      </div>
+      <div class="bucket-item" onclick="this.classList.toggle('checked'); this.querySelector('.b-check').textContent = this.classList.contains('checked') ? '✓' : ''">
+        <div class="b-check"></div>
+        <div class="bucket-text">Leave my phone behind for two hours</div>
+      </div>
+      <div class="bucket-item" onclick="this.classList.toggle('checked'); this.querySelector('.b-check').textContent = this.classList.contains('checked') ? '✓' : ''">
+        <div class="b-check"></div>
+        <div class="bucket-text">Do something that scares me just a little</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REFLECTION PAGE -->
+<div class="page">
+  <div class="reflection-page">
+    <div class="reflection-header">
+      <h2>At the End of the Summer...</h2>
+      <p>Come back to these questions in September. Your answers will surprise you.</p>
+    </div>
+
+    <div class="reflection-q">
+      <label>What memory made you smile the most?</label>
+      <div class="reflection-lines">
+        <div class="reflection-line"><input type="text"></div>
+        <div class="reflection-line"><input type="text"></div>
+        <div class="reflection-line"><input type="text"></div>
+      </div>
+    </div>
+
+    <div class="reflection-q">
+      <label>What relationship grew stronger?</label>
+      <div class="reflection-lines">
+        <div class="reflection-line"><input type="text"></div>
+        <div class="reflection-line"><input type="text"></div>
+        <div class="reflection-line"><input type="text"></div>
+      </div>
+    </div>
+
+    <div class="reflection-q">
+      <label>What did you finally stop saying "one day" about?</label>
+      <div class="reflection-lines">
+        <div class="reflection-line"><input type="text"></div>
+        <div class="reflection-line"><input type="text"></div>
+        <div class="reflection-line"><input type="text"></div>
+      </div>
+    </div>
+
+    <div class="reflection-q">
+      <label>What experience changed you?</label>
+      <div class="reflection-lines">
+        <div class="reflection-line"><input type="text"></div>
+        <div class="reflection-line"><input type="text"></div>
+        <div class="reflection-line"><input type="text"></div>
+      </div>
+    </div>
+
+    <div class="reflection-q">
+      <label>What will you carry into next quarter?</label>
+      <div class="reflection-lines">
+        <div class="reflection-line"><input type="text"></div>
+        <div class="reflection-line"><input type="text"></div>
+        <div class="reflection-line"><input type="text"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="workbook-footer">
+    <p>Created with intention by</p>
+    <a href="https://consultingwithajr.com">Aliya Johnson-Roberts | consultingwithajr.com</a>
+    <p style="margin-top:8px; font-size:12px; opacity:0.6;">© 2026 AJR Consulting. All rights reserved.</p>
+  </div>
+</div>
+
+</body>
+</html>
